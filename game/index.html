@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lantern Cartographer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage">
+  <section id="playfield">
+    <canvas id="game" width="880" height="800"></canvas>
+    <div id="toast" aria-live="polite"></div>
+
+    <div id="overlay-title" class="overlay">
+      <div class="card title-card">
+        <div class="eyebrow">A flooded paper labyrinth · three depths · one lantern</div>
+        <h1>The Lantern<br>Cartographer</h1>
+        <p class="story">You are a moth with a lantern and a blank parchment.
+          Chart the drowned corridors, gather the three ink-stars in each
+          depth, and unlock the Dawn Gate — before the shade finds you.</p>
+        <div class="controls-grid">
+          <span><b>WASD / ←↑↓→</b> move</span>
+          <span><b>Shift</b> sprint</span>
+          <span><b>Click</b> auto-walk mapped tiles</span>
+          <span><b>Right-click / B</b> breadcrumb</span>
+          <span><b>H</b> hint thread</span>
+          <span><b>R</b> restart depth</span>
+          <span><b>P</b> pause</span>
+          <span><b>M</b> mute</span>
+        </div>
+        <div class="press">Click or press Enter to light the lantern</div>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="overlay hidden">
+      <div class="card small-card">
+        <h2>Paused</h2>
+        <p>The lantern dims. The shade waits.</p>
+        <div class="press">Press P or Esc to continue</div>
+      </div>
+    </div>
+
+    <div id="overlay-level" class="overlay hidden">
+      <div class="card small-card">
+        <div class="eyebrow" id="level-done-eyebrow">Depth charted</div>
+        <h2 id="level-done-title">The Indigo Flood</h2>
+        <p id="level-done-stats"></p>
+        <div class="press">Descending…</div>
+      </div>
+    </div>
+
+    <div id="overlay-win" class="overlay hidden">
+      <div class="card win-card">
+        <div class="eyebrow">The parchment is complete</div>
+        <h2>Dawn, Charted</h2>
+        <div id="win-rating">S</div>
+        <div id="win-stats"></div>
+        <div class="press">Press Enter or click to chart a new labyrinth</div>
+      </div>
+    </div>
+  </section>
+
+  <aside id="panel">
+    <header>
+      <div class="panel-title">The Lantern Cartographer</div>
+      <div id="depth-name">Depth I · The Indigo Flood</div>
+    </header>
+
+    <div class="hud-grid">
+      <div class="hud-cell"><label>Time</label><div id="hud-time">00:00.0</div></div>
+      <div class="hud-cell"><label>Steps</label><div id="hud-steps">0</div></div>
+      <div class="hud-cell"><label>Ink-stars</label><div id="hud-stars">✦ ✦ ✦</div></div>
+      <div class="hud-cell"><label>Hint threads</label><div id="hud-hints">🧵 × 3</div></div>
+    </div>
+
+    <div class="stamina-wrap">
+      <label>Stamina</label>
+      <div class="stamina-bar"><div id="stamina-fill"></div></div>
+    </div>
+
+    <div class="map-wrap">
+      <div class="map-head"><span>Parchment map</span><span id="map-pct">0% charted</span></div>
+      <canvas id="map" width="336" height="252"></canvas>
+    </div>
+
+    <ul class="legend">
+      <li><i class="dot dot-you"></i> you, the moth</li>
+      <li><i class="dot dot-star"></i> ink-star (collect 3)</li>
+      <li><i class="dot dot-gate"></i> Dawn Gate</li>
+      <li><i class="dot dot-shade"></i> the shade — avoid it</li>
+      <li><i class="dot dot-crumb"></i> breadcrumb</li>
+    </ul>
+
+    <footer class="panel-foot">
+      WASD move · Shift sprint · Click auto-walk<br>
+      H hint · B breadcrumb · R restart · P pause · M mute
+    </footer>
+  </aside>
+</main>
+<script src="src/rng.js"></script>
+<script src="src/maze.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
